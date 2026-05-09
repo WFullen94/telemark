@@ -57,6 +57,15 @@ class SignalDataset:
             results[name] = (float(stat), float(p))
         return results
 
+    def mmd_test(self, n_permutations: int = 200, max_samples: int = 500) -> "MMDResult":
+        """MMD test between human and LLM feature distributions."""
+        from .mmd import mmd_test as _mmd_test, MMDResult
+        human = self._feature_matrix(self.human_samples[:max_samples])
+        llm = self._feature_matrix(self.llm_samples[:max_samples])
+        if len(human) == 0 or len(llm) == 0:
+            raise ValueError("Need both human and LLM samples for MMD test")
+        return _mmd_test(human, llm, n_permutations=n_permutations)
+
     def separability_report(self) -> str:
         """Human-readable report of which features best separate human from LLM."""
         ks = self.ks_tests()

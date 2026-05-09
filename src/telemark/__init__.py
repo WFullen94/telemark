@@ -8,6 +8,8 @@ from telemark.loaders import SignalLoader, LoaderConfig, PasswordLoader, LogLoad
 from telemark.features import FeatureVector, extract, to_array, FEATURE_NAMES
 from telemark.dataset import Sample, SignalDataset
 from telemark.generate import generate_samples, PROMPTS
+from telemark.fusion import FusionClassifier, FusionResult, CrossSignalResult, train_and_evaluate
+from telemark.mmd import MMDResult, mmd_test
 
 __all__ = [
     "SignalLoader", "LoaderConfig",
@@ -15,4 +17,6 @@ __all__ = [
     "FeatureVector", "extract", "to_array", "FEATURE_NAMES",
     "Sample", "SignalDataset",
     "generate_samples", "PROMPTS",
+    "FusionClassifier", "FusionResult", "CrossSignalResult", "train_and_evaluate",
+    "MMDResult", "mmd_test",
 ]
